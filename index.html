@@ -226,7 +226,7 @@ input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
 
 /* ---------- FAB ---------- */
 .fab{
-  position:fixed;inset-inline-start:16px;bottom:calc(84px + env(safe-area-inset-bottom));
+  position:fixed;inset-inline-end:16px;bottom:calc(84px + env(safe-area-inset-bottom));
   width:58px;height:58px;border-radius:20px;display:grid;place-items:center;z-index:30;
   background:linear-gradient(135deg,#1ec98d,#0a7d5b);color:#fff;font-size:30px;font-weight:400;
   box-shadow:0 12px 24px rgba(10,125,91,.36)
@@ -333,7 +333,8 @@ function fmtShort(s){var d=parseISO(s);return d.getDate()+' '+MONTHS[d.getMonth(
 function toMin(t){var p=String(t||'00:00').split(':').map(Number);return (p[0]||0)*60+(p[1]||0);}
 function fromMin(m){return pad(Math.floor(m/60))+':'+pad(m%60);}
 function fmtTime(t){var p=String(t||'00:00').split(':').map(Number);var h=p[0]||0,mm=p[1]||0;var ap=h<12?'ص':'م';var hh=h%12;if(hh===0)hh=12;return hh+':'+pad(mm)+' '+ap;}
-function num(n){n=Number(n)||0;return n.toLocaleString('en-US',{maximumFractionDigits:2});}
+function num(n){n=Number(n)||0;return '\u200E'+n.toLocaleString('en-US',{maximumFractionDigits:2});}
+function plural(n,one,few,many){n=Number(n)||0;if(n===1)return one;if(n>=2&&n<=10)return n+' '+few;return n+' '+many;}
 function dur(mins){var h=Math.floor(mins/60),m=mins%60;var s='';if(h)s+=h+' س';if(m)s+=(h?' و':'')+m+' د';return s||'٠';}
 function cur(){return S.settings.currency||'ر.ي';}
 
@@ -460,7 +461,7 @@ function heroHTML(){
     '</div>'+
     '<div class="hero-date">'+esc(fmtDate(t,true))+'</div>'+
     '<h1 class="hero-title">'+greet+' '+esc(S.settings.name||'')+'</h1>'+
-    '<div class="hero-sub">'+(due?'عندك '+due+' مهمة تحتاج إنجاز':'ما عليك مهام معلّقة')+' • '+(evs?evs+' موعد اليوم':'ما عندك مواعيد اليوم')+'</div>'+
+    '<div class="hero-sub">'+(due?'عندك '+plural(due,'مهمة واحدة تحتاج إنجاز','مهام تحتاج إنجاز','مهمة تحتاج إنجاز'):'ما عليك مهام معلّقة')+' • '+(evs?plural(evs,'موعد واحد اليوم','مواعيد اليوم','موعد اليوم'):'ما عندك مواعيد اليوم')+'</div>'+
     '<div class="hero-stats">'+
       '<div class="hero-stat"><b>'+due+'</b><span>مهام عليك</span></div>'+
       '<div class="hero-stat"><b>'+evs+'</b><span>مواعيد اليوم</span></div>'+
@@ -585,7 +586,7 @@ function viewCalendar(){
   var dayTasks=tasksOn(selDate);
   var slots=freeSlots(selDate);
   var h='<div class="card">'+
-    '<div class="cal-head"><button class="nav-btn" data-act="cal-next">‹</button><div class="cal-title">'+MONTHS[m-1]+' '+y+'</div><button class="nav-btn" data-act="cal-prev">›</button></div>'+
+    '<div class="cal-head"><button class="nav-btn" data-act="cal-prev" aria-label="الشهر السابق">›</button><div class="cal-title">'+MONTHS[m-1]+' '+y+'</div><button class="nav-btn" data-act="cal-next" aria-label="الشهر التالي">‹</button></div>'+
     '<div class="cal-grid">'+WD3.map(function(w){return '<div class="cal-wd">'+w+'</div>';}).join('')+'</div>'+
     '<div class="cal-grid">'+cells+'</div>'+
   '</div>';
@@ -626,8 +627,8 @@ function goalHTML(g){
   return '<div class="goal">'+
     '<div class="goal-head"><div class="goal-title" data-act="edit-goal" data-id="'+g.id+'">'+esc(g.title)+'</div>'+
       '<div class="step">'+
-        '<button data-act="goal-step" data-id="'+g.id+'" data-step="-1">−</button>'+
-        '<button data-act="goal-step" data-id="'+g.id+'" data-step="1">+</button>'+
+        '<button data-act="goal-step" data-id="'+g.id+'" data-step="1" aria-label="زيادة">+</button>'+
+        '<button data-act="goal-step" data-id="'+g.id+'" data-step="-1" aria-label="إنقاص">−</button>'+
       '</div>'+
     '</div>'+
     '<div class="bar '+(g.type==='monthly'?'':'gold')+'"><i style="width:'+pct+'%"></i></div>'+
@@ -642,7 +643,7 @@ function viewMoney(){
   var oblAll=obl.reduce(function(s,o){return s+(Number(o.amount)||0);},0);
   var oblPaid=obl.filter(function(o){return o.paid;}).reduce(function(s,o){return s+(Number(o.amount)||0);},0);
   var net=inc-sad-(oblAll-oblPaid);
-  var h='<div class="money-nav"><button class="nav-btn" data-act="money-next">‹</button><div class="cal-title">'+monthName(ym)+'</div><button class="nav-btn" data-act="money-prev">›</button></div>';
+  var h='<div class="money-nav"><button class="nav-btn" data-act="money-prev" aria-label="الشهر السابق">›</button><div class="cal-title">'+monthName(ym)+'</div><button class="nav-btn" data-act="money-next" aria-label="الشهر التالي">‹</button></div>';
   h+='<div class="money-sum">'+
       '<div class="stat green"><span>الدخل</span><b>'+num(inc)+' '+cur()+'</b></div>'+
       '<div class="stat gold"><span>الصدقة</span><b>'+num(sad)+' '+cur()+'</b></div>'+
