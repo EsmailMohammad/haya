@@ -355,7 +355,7 @@ function load(){
 }
 function normalize(o){
   o=o||{};
-  o.settings=Object.assign({name:'سيمو',dayStart:'09:00',dayEnd:'21:00',currency:'ر.ي'},o.settings||{});
+  o.settings=Object.assign({name:'',dayStart:'09:00',dayEnd:'21:00',currency:'ر.ي'},o.settings||{});
   ['tasks','goals','income','sadaqah','obligations','events'].forEach(function(k){ if(!Array.isArray(o[k])) o[k]=[]; });
   o.v=1;
   return o;
@@ -368,13 +368,13 @@ function seed(){
     tasks:[
       {id:uid(),title:'تجهيز طلبية ملحقات للجوال',cat:'شغل',due:t,prio:'high',done:false,note:''},
       {id:uid(),title:'تسليم تصميم إعلان لعميل',cat:'عملاء',due:t,prio:'high',done:false,note:''},
-      {id:uid(),title:'مراجعة شاشة الديون في تطبيق سند',cat:'مذاكرة',due:day(-1),prio:'med',done:false,note:''},
-      {id:uid(),title:'تصوير حلقة جديدة لقناة السابقون',cat:'شغل',due:'',prio:'low',done:false,note:''}
+      {id:uid(),title:'مراجعة كود المشروع — الشاشة الرئيسية',cat:'مذاكرة',due:day(-1),prio:'med',done:false,note:''},
+      {id:uid(),title:'تصوير فيديو جديد للقناة',cat:'شغل',due:'',prio:'low',done:false,note:''}
     ],
     goals:[
       {id:uid(),title:'دخل إضافي من الإنترنت',type:'monthly',target:100000,unit:'ر.ي',current:35000,due:y+'-'+m},
       {id:uid(),title:'نشر 4 فيديوهات',type:'monthly',target:4,unit:'فيديو',current:1,due:y+'-'+m},
-      {id:uid(),title:'إطلاق النسخة الأولى من سند للمحلات',type:'long',target:100,unit:'%',current:40,due:''}
+      {id:uid(),title:'إطلاق النسخة الأولى من التطبيق للمحلات',type:'long',target:100,unit:'%',current:40,due:''}
     ],
     income:[{id:uid(),title:'صيانة جوالات — دفعة',amount:25000,date:t}],
     sadaqah:[{id:uid(),title:'صدقة الأسبوع',amount:2000,date:t}],
@@ -460,7 +460,7 @@ function heroHTML(){
       '<button class="icon-btn" data-act="settings" aria-label="الإعدادات">'+ICONS.gear+'</button>'+
     '</div>'+
     '<div class="hero-date">'+esc(fmtDate(t,true))+'</div>'+
-    '<h1 class="hero-title">'+greet+' '+esc(S.settings.name||'')+'</h1>'+
+    '<h1 class="hero-title">'+greet+(S.settings.name?' '+esc(S.settings.name):'')+'</h1>'+
     '<div class="hero-sub">'+(due?'عندك '+plural(due,'مهمة واحدة تحتاج إنجاز','مهام تحتاج إنجاز','مهمة تحتاج إنجاز'):'ما عليك مهام معلّقة')+' • '+(evs?plural(evs,'موعد واحد اليوم','مواعيد اليوم','موعد اليوم'):'ما عندك مواعيد اليوم')+'</div>'+
     '<div class="hero-stats">'+
       '<div class="hero-stat"><b>'+due+'</b><span>مهام عليك</span></div>'+
